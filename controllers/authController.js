@@ -11,7 +11,7 @@ const generateToken = (user) => {
 
 exports.register = async (req, res) => {
   try {
-    const { username, password, role } = req.body;
+    const { username, password } = req.body;
 
     if (!username || !password) {
       return res.status(400).json({ error: 'username va password majburiy' });
@@ -25,7 +25,7 @@ exports.register = async (req, res) => {
     const user = await User.create({
       username,
       password,
-      role: role === 'admin' ? 'admin' : 'user',
+      role: 'user',
     });
 
     const token = generateToken(user);
