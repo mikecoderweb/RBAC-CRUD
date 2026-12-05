@@ -18,7 +18,7 @@ const requireAuth = (req, res, next) => {
     };
     next();
   } catch (err) {
-    return res.status(401).json({ error: 'Token yaroqsiz yoki muddati o‘tgan' });
+    return res.status(401).json({ error: 'Token yaroqsiz yoki muddati ötgan' });
   }
 };
 const requireRole = (...roles) => {
@@ -27,7 +27,7 @@ const requireRole = (...roles) => {
       return res.status(401).json({ error: 'Avval tizimga kiring' });
     }
     if (!roles.includes(req.user.role)) {
-      return res.status(403).json({ error: 'Sizga ruxsat yo‘q (admin emas)' });
+      return res.status(403).json({ error: 'Sizga ruxsat yöq (admin emas)' });
     }
     next();
   };

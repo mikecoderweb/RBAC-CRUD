@@ -3,9 +3,9 @@ const mongoose = require('mongoose');
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
-    console.log('MongoDB ulanishi muvaffaqiyatli ✅');
+    console.log('MongoDB ulanişi muvaffaqiyatli ✅');
   } catch (err) {
-    console.error('MongoDB ulanishda xatolik ❌', err.message);
+    console.error('MongoDB ulanişda xatolik ❌', err.message);
     process.exit(1);
   }
 };

@@ -53,7 +53,7 @@ exports.updatePost = async (req, res) => {
     }
 
     if (!allowed) {
-      return res.status(403).json({ error: 'Sizga ruxsat yo‘q (owner emas)' });
+      return res.status(403).json({ error: 'Sizga ruxsat yöq (owner emas)' });
     }
 
     const { title, content, isPublic } = req.body;
@@ -77,11 +77,11 @@ exports.deletePost = async (req, res) => {
     }
 
     if (!allowed) {
-      return res.status(403).json({ error: 'Sizga ruxsat yo‘q (owner emas)' });
+      return res.status(403).json({ error: 'Sizga ruxsat yöq (owner emas)' });
     }
 
     await post.deleteOne();
-    res.json({ message: 'Post o‘chirildi' });
+    res.json({ message: 'Post öçirildi' });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

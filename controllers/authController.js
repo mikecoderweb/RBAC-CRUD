@@ -44,12 +44,12 @@ exports.login = async (req, res) => {
 
     const user = await User.findOne({ username });
     if (!user) {
-      return res.status(401).json({ error: 'username yoki parol noto‘g‘ri' });
+      return res.status(401).json({ error: 'username yoki parol notöğri' });
     }
 
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
-      return res.status(401).json({ error: 'username yoki parol noto‘g‘ri' });
+      return res.status(401).json({ error: 'username yoki parol notöğri' });
     }
 
     const token = generateToken(user);
